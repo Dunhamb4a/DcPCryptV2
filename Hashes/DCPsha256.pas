@@ -26,7 +26,7 @@ unit DCPsha256;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_sha256= class(TDCP_hash)
@@ -52,9 +52,7 @@ type
 implementation
 {$R-}{$Q-}
 
-{$ifdef NEXTGEN_FIXES}
-uses  ORawByteString;
-{$endif}
+
 
 function SwapDWord(a: dword): dword;
 begin

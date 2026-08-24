@@ -26,9 +26,11 @@
 {******************************************************************************}
 unit DCPserpent;
 
+{$INCLUDE '..\dcp.inc'}
+
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_serpent= class(TDCP_blockcipher128)

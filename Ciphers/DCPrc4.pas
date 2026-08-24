@@ -28,7 +28,7 @@ unit DCPrc4;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_rc4= class(TDCP_cipher)
@@ -51,9 +51,7 @@ type
 implementation
 {$R-}{$Q-}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 class function TDCP_rc4.GetID: integer;
 begin

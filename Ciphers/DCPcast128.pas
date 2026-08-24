@@ -24,9 +24,11 @@
 {******************************************************************************}
 unit DCPcast128;
 
+{$INCLUDE '..\dcp.inc'}
+
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_cast128= class(TDCP_blockcipher64)

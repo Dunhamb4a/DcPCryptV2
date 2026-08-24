@@ -37,7 +37,7 @@ unit DCPdes;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_customdes= class(TDCP_blockcipher64)
@@ -83,9 +83,7 @@ implementation
 
 {$I DCPdes.inc}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 procedure hperm_op(var a, t: dword; n, m: dword);
 begin

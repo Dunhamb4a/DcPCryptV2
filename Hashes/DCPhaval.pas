@@ -26,7 +26,7 @@ unit DCPhaval;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_haval= class(TDCP_hash)

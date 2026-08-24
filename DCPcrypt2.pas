@@ -29,12 +29,9 @@ unit DCPcrypt2;
 
 interface
 
-uses  {$ifdef NEXTGEN_FIXES}
-      ORawByteString,
-      {$endif}
-      Classes,
-      Types,
-      Sysutils,
+uses  System.Classes,
+      System.Types,
+      System.SysUtils,
       DCPbase64;
 
 
@@ -50,25 +47,15 @@ uses  {$ifdef NEXTGEN_FIXES}
 { ************************************ }
 
 type
-   Pbyte = ^byte;
-   Pword = ^word;
-   Pdword = ^dword;
-   Pint64 = ^int64;
    dword = longword;
+   Pdword = ^dword;
    Pwordarray = ^Twordarray;
    Twordarray = array [0 .. 19383] of word;
    Pdwordarray = ^Tdwordarray;
    Tdwordarray = array [0 .. 8191] of dword;
 
-type
-
-{$IF CompilerVersion >= 23}
-{$DEFINE DELPHIXE2_UP}
-{$IFEND}
-{$IFNDEF DELPHIXE2_UP}
-   NativeInt = {$IFDEF WIN64} int64 {$ELSE} Longint {$ENDIF};
-{$ENDIF}
-   PointerToInt = {$IFDEF DELPHIXE2_UP} Pbyte {$ELSE} NativeInt {$ENDIF};
+   { Pointer-to-integer type for safe pointer arithmetic }
+   PointerToInt = PByte;
 
    { ****************************************************************** }
    { The base class from which all hash algorithms are to be derived }
@@ -319,9 +306,7 @@ procedure XorBlock(var InData1, InData2; Size: longword);
 
 implementation
 
-{$IFDEF MSWINDOWS}
-uses Windows;
-{$ENDIF}
+{ Windows unit removed - not actually used by this library }
 
 
 {$Q-}{$R-}
@@ -406,11 +391,7 @@ end;
 
 procedure TDCP_hash.UpdateStr(const Str: RawByteString);
 begin
-{$IFDEF NEXTGEN}
-  Update(Str.GetBuffer[0], AnsiLength(Str));
-{$ELSE}
   Update(Str[1], Length(Str));
-{$ENDIF}
 end;
 
 {$IFDEF UNICODE_CIPHER}
@@ -643,32 +624,24 @@ begin
 end;
 
 function TDCP_cipher.EncryptString(const Str: RawByteString): RawByteString;
-var
-  lLength : integer;
 begin
-{$IFDEF NEXTGEN}
-  Result.SetLength(AnsiLength(Str));
-  Encrypt(Str.GetBuffer[0], Result.GetBuffer[0], AnsiLength(Str));
-{$ELSE}
+  if Length(Str) = 0 then begin Result := ''; Exit; end;
   SetLength(Result, Length(Str));
   Encrypt(Str[1], Result[1], Length(Str));
-{$ENDIF}
    Result := Base64EncodeStr(Result);
 end;
 
 function TDCP_cipher.DecryptString(const Str: RawByteString): RawByteString;
 begin
    Result := Base64DecodeStr(Str);
-{$IFDEF NEXTGEN}
-  Decrypt(Result.GetBuffer[0], Result.GetBuffer[0], AnsiLength(Result));
-{$ELSE}
+   if Length(Result) = 0 then Exit;
   Decrypt(Result[1], Result[1], Length(Result));
-{$ENDIF}
 end;
 
 {$IFDEF UNICODE_CIPHER}
 function TDCP_cipher.EncryptUnicodeString(const Str: UnicodeString): UnicodeString;
 begin
+   if Length(Str) = 0 then begin Result := ''; Exit; end;
    SetLength(Result, Length(Str));
    Encrypt(Str[1], Result[1], Length(Str) * SizeOf(Str[1]));
    Result := Base64EncodeStr(Result);
@@ -677,6 +650,7 @@ end;
 function TDCP_cipher.DecryptUnicodeString(const Str: UnicodeString): UnicodeString;
 begin
    Result := Base64DecodeStr(Str);
+   if Length(Result) = 0 then Exit;
    Decrypt(Result[1], Result[1], Length(Result) * SizeOf(Result[1]));
 end;
 {$ENDIF}
@@ -736,24 +710,17 @@ end;
 
 function TDCP_blockcipher.EncryptString(const Str: RawByteString): RawByteString;
 begin
-{$IFDEF NEXTGEN}
-  Result.SetLength(AnsiLength(Str));
-  EncryptCFB8bit(Str.GetBuffer[0], Result.GetBuffer[0], AnsiLength(Str));
-{$ELSE}
+  if Length(Str) = 0 then begin Result := ''; Exit; end;
   SetLength(Result, Length(Str));
   EncryptCFB8bit(Str[1], Result[1], Length(Str));
-{$ENDIF}
    Result := Base64EncodeStr(Result);
 end;
 
 function TDCP_blockcipher.DecryptString(const Str: RawByteString): RawByteString;
 begin
    Result := Base64DecodeStr(Str);
-{$IFDEF NEXTGEN}
-  DecryptCFB8bit(Result.GetBuffer[0], Result.GetBuffer[0], AnsiLength(Result));
-{$ELSE}
+   if Length(Result) = 0 then Exit;
   DecryptCFB8bit(Result[1], Result[1], Length(Result));
-{$ENDIF}
 end;
 
 {$IFDEF UNICODE_CIPHER}
@@ -763,6 +730,7 @@ end;
 function TDCP_blockcipher.EncryptUnicodeString(const Str: UnicodeString)
   : UnicodeString;
 begin
+   if Length(Str) = 0 then begin Result := ''; Exit; end;
    SetLength(Result, Length(Str));
    EncryptCFB8bit(Str[1], Result[1], Length(Str) * SizeOf(Str[1]));
    Result := Base64EncodeStr(Result);
@@ -772,6 +740,7 @@ function TDCP_blockcipher.DecryptUnicodeString(const Str: UnicodeString)
   : UnicodeString;
 begin
    Result := Base64DecodeStr(Str);
+   if Length(Result) = 0 then Exit;
    DecryptCFB8bit(Result[1], Result[1], Length(Result) * SizeOf(Result[1]));
 end;
 {$ENDIF}
@@ -877,13 +846,13 @@ end;
 function TDCP_cipher.PartialDecryptStream(AStream: TMemoryStream;
   Size: longword): longword;
 var
-   Buffer: PLongInt;
+   Buffer: PByte;
 begin
    if Size > EncryptLimit then
       Size := EncryptLimit;
 
    Result := Size;
-   Buffer := PLongInt(AStream.Memory);
+   Buffer := PByte(AStream.Memory);
    // only process the limited size:
    Decrypt(Buffer^, Buffer^, Size);
 end;
@@ -892,13 +861,13 @@ end;
 function TDCP_cipher.PartialEncryptStream(AStream: TMemoryStream;
   Size: longword): longword;
 var
-   Buffer: PLongInt;
+   Buffer: PByte;
 begin
    if Size > EncryptLimit then
       Size := EncryptLimit;
 
    Result := Size;
-   Buffer := PLongInt(AStream.Memory);
+   Buffer := PByte(AStream.Memory);
    // only process the limited size:
    Encrypt(Buffer^, Buffer^, Size);
 end;

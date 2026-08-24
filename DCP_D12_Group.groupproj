@@ -1,0 +1,50 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F1E2D3C4-B5A6-7890-1234-567890ABCDEF}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="DCP_D12.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="DCP_D12_DT.dproj">
+            <Dependencies>
+                <Projects Include="DCP_D12.dproj"/>
+            </Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="DCP_D12">
+        <MSBuild Projects="DCP_D12.dproj"/>
+    </Target>
+    <Target Name="DCP_D12:Clean">
+        <MSBuild Projects="DCP_D12.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DCP_D12:Make">
+        <MSBuild Projects="DCP_D12.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DCP_D12_DT">
+        <MSBuild Projects="DCP_D12_DT.dproj"/>
+    </Target>
+    <Target Name="DCP_D12_DT:Clean">
+        <MSBuild Projects="DCP_D12_DT.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DCP_D12_DT:Make">
+        <MSBuild Projects="DCP_D12_DT.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="DCP_D12;DCP_D12_DT"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="DCP_D12:Clean;DCP_D12_DT:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="DCP_D12:Make;DCP_D12_DT:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
