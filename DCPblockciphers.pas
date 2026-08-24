@@ -28,7 +28,7 @@ unit DCPblockciphers;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2;
+  System.Classes, System.SysUtils, DCPcrypt2;
 
 {******************************************************************************}
     { Base type definition for 64 bit block ciphers }
@@ -123,11 +123,8 @@ type
 implementation
 
 
-{ From XE2 and up the following flag enables conditional compiled pointer-code changes  }
-{$IF CompilerVersion >= 23}
-  {$DEFINE DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$IFEND}
+{ Pointer arithmetic enabled - requires Delphi XE2 or later }
+{$POINTERMATH ON}
 
 {** TDCP_blockcipher64 ********************************************************}
 
@@ -211,8 +208,8 @@ begin
     XorBlock(p2^,CV,8);
     EncryptECB(p2^,p2^);
     Move(p2^,CV,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -240,8 +237,8 @@ begin
     DecryptECB(p2^,p2^);
     XorBlock(p2^,CV,8);
     Move(Temp,CV,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -312,8 +309,8 @@ begin
     Move(p1^,p2^,8);
     XorBlock(p2^,CV,8);
     Move(p2^,CV,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -341,8 +338,8 @@ begin
     Move(p1^,p2^,8);
     XorBlock(p2^,CV,8);
     Move(Temp,CV,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -366,8 +363,8 @@ begin
     EncryptECB(CV,CV);
     Move(p1^,p2^,8);
     XorBlock(p2^,CV,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -391,8 +388,8 @@ begin
     EncryptECB(CV,CV);
     Move(p1^,p2^,8);
     XorBlock(p2^,CV,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -419,8 +416,8 @@ begin
     IncCounter;
     Move(p1^,p2^,8);
     XorBlock(p2^,temp,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -448,8 +445,8 @@ begin
     IncCounter;
     Move(p1^,p2^,8);
     XorBlock(p2^,temp,8);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 8; {$ELSE} Inc(p1, 8); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 8; {$ELSE} Inc(p2, 8); {$ENDIF}
+    p1:= PByte(p1) + 8;
+    p2:= PByte(p2) + 8;
   end;
   if (Size mod 8)<> 0 then
   begin
@@ -542,8 +539,8 @@ begin
     XorBlock(p2^,CV,16);
     EncryptECB(p2^,p2^);
     Move(p2^,CV,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -571,8 +568,8 @@ begin
     DecryptECB(p2^,p2^);
     XorBlock(p2^,CV,16);
     Move(Temp,CV,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -643,8 +640,8 @@ begin
     Move(p1^,p2^,16);
     XorBlock(p2^,CV,16);
     Move(p2^,CV,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -672,8 +669,8 @@ begin
     Move(p1^,p2^,16);
     XorBlock(p2^,CV,16);
     Move(Temp,CV,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -697,8 +694,8 @@ begin
     EncryptECB(CV,CV);
     Move(p1^,p2^,16);
     XorBlock(p2^,CV,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -722,8 +719,8 @@ begin
     EncryptECB(CV,CV);
     Move(p1^,p2^,16);
     XorBlock(p2^,CV,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -750,8 +747,8 @@ begin
     IncCounter;
     Move(p1^,p2^,16);
     XorBlock(p2^,temp,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin
@@ -779,8 +776,8 @@ begin
     IncCounter;
     Move(p1^,p2^,16);
     XorBlock(p2^,temp,16);
-    {$IFDEF DELPHIXE2_UP} p1:= PByte(p1) + 16; {$ELSE} Inc(p1, 16); {$ENDIF}
-    {$IFDEF DELPHIXE2_UP} p2:= PByte(p2) + 16; {$ELSE} Inc(p2, 16); {$ENDIF}
+    p1:= PByte(p1) + 16;
+    p2:= PByte(p2) + 16;
   end;
   if (Size mod 16)<> 0 then
   begin

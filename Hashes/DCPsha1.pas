@@ -26,7 +26,7 @@ unit DCPsha1;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_sha1= class(TDCP_hash)

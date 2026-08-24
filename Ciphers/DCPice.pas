@@ -28,7 +28,7 @@ unit DCPice;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_customice= class(TDCP_blockcipher64)
@@ -80,9 +80,7 @@ type
 implementation
 {$R-}{$Q-}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 var
   ice_sbox: array[0..3,0..1023] of dword;

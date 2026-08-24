@@ -28,7 +28,7 @@ unit DCPblowfish;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_blowfish= class(TDCP_blockcipher64)
@@ -53,9 +53,7 @@ implementation
 {$R-}{$Q-}
 {$I DCPblowfish.inc}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 class function TDCP_blowfish.GetID: integer;
 begin

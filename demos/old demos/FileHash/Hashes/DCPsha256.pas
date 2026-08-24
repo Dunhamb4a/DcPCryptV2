@@ -52,9 +52,7 @@ type
 implementation
 {$R-}{$Q-}
 
-{$ifdef NEXTGEN_FIXES}
-uses  ORawByteString;
-{$endif}
+
 
 function SwapDWord(a: dword): dword;
 begin

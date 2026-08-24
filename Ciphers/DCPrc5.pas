@@ -24,9 +24,11 @@
 {******************************************************************************}
 unit DCPrc5;
 
+{$INCLUDE '..\dcp.inc'}
+
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 const
   NUMROUNDS= 12;    { number of rounds must be between 12-16 }

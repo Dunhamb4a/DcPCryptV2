@@ -28,7 +28,7 @@ unit DCPtwofish;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 const
   INPUTWHITEN= 0;
@@ -66,9 +66,7 @@ implementation
 {$R-}{$Q-}
 {$I DCPtwofish.inc}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 var
   MDS: array[0..3,0..255] of dword;

@@ -26,7 +26,7 @@ unit DCPmd4;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_md4= class(TDCP_hash)

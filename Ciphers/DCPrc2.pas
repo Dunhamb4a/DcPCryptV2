@@ -28,7 +28,7 @@ unit DCPrc2;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_rc2= class(TDCP_blockcipher64)
@@ -53,9 +53,7 @@ implementation
 
 {$I DCPrc2.inc}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 function LRot16(a, n: word): word;
 begin

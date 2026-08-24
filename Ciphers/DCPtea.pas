@@ -24,9 +24,11 @@
 {******************************************************************************}
 unit DCPtea;
 
+{$INCLUDE '..\dcp.inc'}
+
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_tea= class(TDCP_blockcipher64)

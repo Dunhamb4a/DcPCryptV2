@@ -28,7 +28,7 @@ unit DCPrijndael;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 const
   BC= 4;
@@ -57,9 +57,7 @@ implementation
 {$R-}{$Q-}
 {$I DCPrijndael.inc}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 class function TDCP_rijndael.GetMaxKeySize: integer;
 begin

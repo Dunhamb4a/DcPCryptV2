@@ -26,7 +26,7 @@ unit DCPtiger;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_tiger= class(TDCP_hash)

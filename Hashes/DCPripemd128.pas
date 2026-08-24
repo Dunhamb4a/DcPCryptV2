@@ -26,7 +26,7 @@ unit DCPripemd128;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst;
 
 type
   TDCP_ripemd128= class(TDCP_hash)

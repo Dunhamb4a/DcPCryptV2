@@ -28,7 +28,7 @@ unit DCPmars;
 
 interface
 uses
-  Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
+  System.Classes, System.SysUtils, DCPcrypt2, DCPconst, DCPblockciphers;
 
 type
   TDCP_mars= class(TDCP_blockcipher128)
@@ -52,9 +52,7 @@ implementation
 {$R-}{$Q-}
 {$I DCPmars.inc}
 
-{$IFDEF DELPHIXE2_UP}
-  {$POINTERMATH ON}
-{$ENDIF}
+{ POINTERMATH enabled via dcp.inc }
 
 function LRot32(X: DWord; c: longword): DWord;
 begin
